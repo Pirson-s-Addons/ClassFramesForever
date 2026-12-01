@@ -161,6 +161,36 @@ local function CreateGeneral()
         Changed()
     end)
 
+    -- "Aplicar a...": menu con una casilla por cada otro marco (todas marcadas de
+    -- entrada) y "Aplicar", que copia los ajustes del marco que se edita en los marcados
+    -- (las partes que un marco no tiene se guardan igual y no hacen nada)
+    local applyTo = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+    applyTo:SetSize(180, 26)
+    applyTo:SetPoint("LEFT", reset, "RIGHT", 10, 0)
+    applyTo:SetText(L.APPLY_TO)
+    AddTooltip(applyTo, L.APPLY_TO_TOOLTIP)
+    local skip = {} -- marcos desmarcados en el menu (se recuerda mientras dure la sesion)
+    applyTo:SetScript("OnClick", function(self)
+        MenuUtil.CreateContextMenu(self, function(_, root)
+            for _, key in ipairs(ns.FRAMES) do
+                if key ~= selected then
+                    root:CreateCheckbox(L["FRAME_" .. key:upper()],
+                        function() return not skip[key] end,
+                        function() skip[key] = not skip[key] or nil end)
+                end
+            end
+            root:CreateDivider()
+            root:CreateButton(L.APPLY, function()
+                for _, key in ipairs(ns.FRAMES) do
+                    if key ~= selected and not skip[key] then
+                        ClassFramesForeverDB.frames[key] = CopyTable(Frame())
+                    end
+                end
+                Changed()
+            end)
+        end)
+    end)
+
     panel:SetScript("OnShow", Refresh)
     return panel
 end
