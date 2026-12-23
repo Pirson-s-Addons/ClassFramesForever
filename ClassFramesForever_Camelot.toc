@@ -1,5 +1,5 @@
-## Interface: 16001
-## Version: 1.00
+## Interface: 16001, 16002
+## Version: 1.01
 ## Author: Pirson
 ## IconTexture: Interface\AddOns\ClassFramesForever\img\icon_cff
 ## Title: |cffd597ffClass Frames Forever|r
